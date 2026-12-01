@@ -12,6 +12,7 @@ export const SPOOF_SLUGS: Record<string, string> = {
   'ファミリーマート': 'familymart',
   // 動画配信・チケット
   'Netflix': 'netflix',
+  'YouTube': 'youtube',
   'U-NEXT': 'u-next',
   'イープラス': 'eplus',
   // クレジットカード
@@ -239,6 +240,8 @@ export const TITLE_OVERRIDES: Record<string, { spoof?: string; method?: string }
   'mi-card-upgrade': { method: 'ショッピング利用枠の見直し(減額)' },
   // 件名は「【FamiPay】ポイント有効期限のお知らせ」
   'familymart-points': { method: 'FamiPayのポイント有効期限・失効' },
+  // 件名は「YouTube Premium の有効期限が近づいています」
+  'youtube-payment': { method: 'Premiumの有効期限・プラン更新' },
 };
 
 // 「〇〇を装った」の言い方。事例ページの導入文・説明文と、一覧やリンクの呼び名で使う
