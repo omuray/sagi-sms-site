@@ -213,7 +213,8 @@ export const TITLE_OVERRIDES: Record<string, { spoof?: string; method?: string }
   // 件名が「ご利用可能枠の改定(減額)」で、「jcb ご利用可能額 メール」で検索されている
   'jcb-upgrade': { method: 'ご利用可能枠の改定(減額)' },
   // 件名が「【重要】楽天カード ご利用可能枠の引き下げに関するお知らせ」
-  'rakuten-card-upgrade': { method: 'ご利用可能枠の引き下げ' },
+  // 「楽天カード 減枠メール」「ご利用可能枠の見直し(減枠)」でも検索されている(2026-12-01)
+  'rakuten-card-upgrade': { method: 'ご利用可能枠の引き下げ・減枠' },
   // 「楽天カード ご本人様確認 メール」「楽天カード 本人確認アプリ メール」で検索されている。届いた件名は「お客様情報のご確認のお願い」
   'rakuten-card-verify': { method: 'ご本人様確認・お客様情報の確認' },
   // 件名は「未充当ポイントのご案内」
