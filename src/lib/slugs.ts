@@ -237,6 +237,8 @@ export const TITLE_OVERRIDES: Record<string, { spoof?: string; method?: string }
   'unknown-card-credit-auth': { method: '決済カードの再登録・与信承認エラー' },
   // 件名は「ご利用限度額(利用可能枠)変更のお知らせ」「ご利用可能枠の改定および本人認証のお願い」
   'takashimaya-card-upgrade': { method: 'ご利用可能枠の改定・本人認証' },
+  // 手口は「限度額引き上げ・カード優待」だが、文面は「ご利用枠改定のご案内」(減額)
+  'smbc-card-upgrade': { method: 'ご利用枠の改定(減額)' },
   // 件名は「ショッピングご利用枠の見直し(減額)に関する重要なお知らせ」
   'mi-card-upgrade': { method: 'ショッピング利用枠の見直し(減額)' },
   // 件名は「【FamiPay】ポイント有効期限のお知らせ」
