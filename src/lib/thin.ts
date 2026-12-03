@@ -20,6 +20,7 @@ export const KEEP_INDEXED = new Set([
   'nhk-payment', // 1 / 89
   'jre-point-points', // 1 / 59
   'v-point-points', // 2026-11-25 追加:11/17〜23の7日間で3クリック・102回表示。送信元アドレス「ptmag@mc.tsite.jp」で検索されている
+  'epos-fraud-alert', // 2026-12-04 追加:直近28日で1クリック・15回表示
 ]);
 
 export function isThinGroup(group: CaseGroup): boolean {
