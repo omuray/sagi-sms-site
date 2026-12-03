@@ -27,11 +27,27 @@ export const QUOTE_PICKS: Record<string, string> = {
   'rakuten-card-upgrade': '楽天カード ご利用可能枠の引き下げに関するお知らせ',
 };
 
-// 引用に使う行:伏せ字([メールアドレス]、CL=*** など)と、< > だけの行(<楽天サポート> などの見出し)は除き、1行目が短いときは2行目もつなげる
+// slug → そのページの事例の本文のどこかの行に含まれる文字列(空白は無視して探す)
+// 1行目があいさつ文(「いつも〇〇をご利用いただき…」など)で、どのメールにも当てはまってしまうページだけに書く。QUOTE_PICKS より優先する
+// 含む行のうち一番新しい事例のものを、行ごと引用する(< > だけの行は括弧を外す)。書いた文字列そのものは使わないので、引用は必ず実際に届いた文面になる
+export const QUOTE_LINES: Record<string, string> = {
+  // 1行目は「お客様各位 いつもご利用ありがとうございます」
+  'aeon-card-account-lock': '長期間ログインが確認できない状態',
+  // 1行目は「平素よりMercariをご利用いただき…」(その前は < > の行)
+  'mercari-account-lock': '普段と異なる環境からのアクセスおよび不正な決済の試行',
+  // 1行目は「重要なお知らせ お客様各位」
+  'nenkin-verify': 'ねんきん定期届の再確認について',
+  // 1行目は「いつも三井住友カードをご利用いただき…」(その前の < > の行が件名にあたる)
+  'smbc-card-verify': 'ご登録情報の確認手続きに関するご案内',
+  // 1行目は罫線(━━━)
+  'mi-card-upgrade': 'ショッピングご利用枠の見直し（減額）に関する重要なお知らせ',
+};
+
+// 引用に使う行:伏せ字([メールアドレス]、CL=*** など)と、< > だけの行(<楽天サポート> などの見出し)、差出人の行(apple<[メールアドレス]>)は除き、1行目が短いときは2行目もつなげる
 export function headLine(body: string): string {
   const lines = body
     .replace(/\[[^\]\n]*\]|[A-Za-z]+\s*[=:]\s*\*{3}/g, '')
-    .split(/\r?\n/).map((l) => l.replace(/\s+/g, ' ').trim()).filter((l) => l && !/^<[^<>]*>$/.test(l));
+    .split(/\r?\n/).map((l) => l.replace(/\s+/g, ' ').trim()).filter((l) => l && !/^<[^<>]*>$/.test(l) && !/<\s*>$/.test(l));
   // 私用領域の文字(Apple のロゴ U+F8FF など)は多くの端末で空白や□になるので外す
   return ([...(lines[0] ?? '')].length < 12 ? lines.slice(0, 2).join(' ') : lines[0])
     .replace(/[-]/g, '').replace(/\s+/g, ' ').trim();
@@ -42,6 +58,15 @@ const squash = (s: string) => s.replace(/\s+/g, '');
 // そのページで引用する行(cases は新しい順に並んでいる)
 export function quoteHead(group: CaseGroup): string {
   const latest = headLine(group.cases[0].body);
+  const line = QUOTE_LINES[group.slug];
+  if (line) {
+    const found = group.cases
+      .flatMap((c) => c.body.split(/\r?\n/))
+      .map((l) => l.replace(/\s+/g, ' ').trim().replace(/^<([^<>]*)>$/, '$1').trim())
+      .find((l) => squash(l).includes(squash(line)));
+    if (found) return found;
+    console.warn(`[quote] ${group.slug}: 「${line}」を含む行が見つからないため、最新の事例の1行目を引用します(src/lib/quotes.ts の QUOTE_LINES)`);
+  }
   const pick = QUOTE_PICKS[group.slug];
   if (!pick) return latest;
   const hit = group.cases.map((c) => headLine(c.body)).find((h) => squash(h).includes(squash(pick)));
