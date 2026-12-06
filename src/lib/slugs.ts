@@ -30,7 +30,8 @@ export const SPOOF_SLUGS: Record<string, string> = {
   'タカシマヤカード': 'takashimaya-card',
   'エムアイカード': 'mi-card',
   '三井住友カード': 'smbc-card',
-  // 後払い・プリペイド
+  // 後払い・プリペイド・スマホ決済
+  'au': 'au',
   'Paidy': 'paidy',
   'バンドルカード': 'vandle-card',
   // 銀行・証券・保険
@@ -243,6 +244,8 @@ export const TITLE_OVERRIDES: Record<string, { spoof?: string; method?: string }
   // 手口は「限度額引き上げ・カード優待」だが、文面は「ご利用枠改定のご案内」(減額)
   'smbc-card-upgrade': { method: 'ご利用枠の改定(減額)' },
   // 件名は「ショッピングご利用枠の見直し(減額)に関する重要なお知らせ」
+  // 件名は「【au_PAY】Pontaポイントの受け取りが未完了です」
+  'au-prize': { method: 'Pontaポイントの受け取り・当選' },
   'mi-card-upgrade': { method: 'ショッピング利用枠の見直し(減額)' },
   // 件名は「【FamiPay】ポイント有効期限のお知らせ」
   'familymart-points': { method: 'FamiPayのポイント有効期限・失効' },
