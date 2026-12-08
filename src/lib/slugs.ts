@@ -156,6 +156,8 @@ export const METHOD_SHORT: Record<string, string> = {
 export const TITLE_OVERRIDES: Record<string, { spoof?: string; method?: string }> = {
   // 文面は「久しぶり!中学の時の担任の名前って覚えてる?」。「久しぶり」で検索されることを見込む(2026-12-08)
   'friend-impersonation': { method: '知人なりすまし(久しぶり)' },
+  // 文面は「ご注文の受取期限について」で、未精算の注文が自動キャンセルされると急がせるもの(2026-12-07)
+  'familymart-payment': { method: 'ご注文の受取期限・未精算' },
   'dai-ichi-life-tax': { method: '保険料の未納' },
   'health-insurance-tax': { method: '保険料の未納' },
   'job-side-job': { spoof: '企業名をかたる' },
