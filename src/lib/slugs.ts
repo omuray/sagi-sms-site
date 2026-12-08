@@ -61,6 +61,7 @@ export const SPOOF_SLUGS: Record<string, string> = {
   // その他
   '宝くじ公式サイト': 'takarakuji',
   '有名人(芸能人)': 'celebrity',
+  '知人': 'friend',
   '求人・副業(企業名かたり)': 'job',
   '不明(有料サイト)': 'paid-site',
   '不明(クレジットカード)': 'unknown-card',
@@ -80,6 +81,8 @@ export const METHOD_SLUGS: Record<string, string> = {
   '投資LINE勧誘': 'invest-line',
   '副業・在宅ワーク勧誘': 'side-job',
   '有名人なりすまし': 'impersonation',
+  // 知人「知人なりすまし」のページは friend-impersonation になる(有名人なりすましと同じ impersonation を使う)
+  '知人なりすまし': 'impersonation',
   '当選・プレゼント': 'prize',
   '架空請求': 'fake-bill',
   '無料トライアル': 'free-trial',
@@ -151,6 +154,8 @@ export const METHOD_SHORT: Record<string, string> = {
 // ページごとのタイトルの上書き(キーは事例ページの slug)。上の2つの呼び名が内容と合わないページや、検索される言葉と合わないページだけ書く
 // spoof はタイトルの先頭に置く言葉、method は手口の短い呼び名(パンくずと説明文にも使う)
 export const TITLE_OVERRIDES: Record<string, { spoof?: string; method?: string }> = {
+  // 文面は「久しぶり!中学の時の担任の名前って覚えてる?」。「久しぶり」で検索されることを見込む(2026-12-08)
+  'friend-impersonation': { method: '知人なりすまし(久しぶり)' },
   'dai-ichi-life-tax': { method: '保険料の未納' },
   'health-insurance-tax': { method: '保険料の未納' },
   'job-side-job': { spoof: '企業名をかたる' },
@@ -270,7 +275,7 @@ export const EXCLUDED_METHODS = new Set(['正規の通知']);
 
 // フィッシング(偽のサイトに誘導して、ID・パスワードやカード情報、お金をだまし取る)にあたらない手口
 // 事例ページの導入文で「詐欺(フィッシング)です」と書かないものを並べる
-export const NOT_PHISHING_METHODS = new Set(['投資LINE勧誘', '副業・在宅ワーク勧誘', '有名人なりすまし', '架空請求', 'その他']);
+export const NOT_PHISHING_METHODS = new Set(['投資LINE勧誘', '副業・在宅ワーク勧誘', '有名人なりすまし', '知人なりすまし', '架空請求', 'その他']);
 
 export function toSlug(map: Record<string, string>, label: string): string {
   return map[label] ?? 'other';
