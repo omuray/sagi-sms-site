@@ -7,6 +7,8 @@ export const OFFICIAL_LINKS: Record<string, string> = {
   'Apple': 'https://support.apple.com/ja-jp/102568',
   'Nintendo': 'https://support.nintendo.com/jp/information/2024/1029.html',
   '楽天': 'https://corp.rakuten.co.jp/security/anti-fraud/',
+  // ヨドバシカメラは「【重要】パスワード使い回しによる不正ログインおよび、ヨドバシカメラを装った偽サイト・メールにご注意ください」(2026年12月に確認。ゴールドポイントの有効期限を装う件名の例が載っている)
+  'ヨドバシカメラ': 'https://www.yodobashi.com/ec/support/news/200421326750/index.html',
   // au は「【迷惑メール・SMS】最近多い迷惑メール・詐欺メールの事例と特徴を知りたい」(2026年12月に確認。au PAY を装う偽メールの例が載っている)
   'au': 'https://www.au.com/support/faq/details/00/0000/000021/pg00002197/',
   // ファミリーマートは「ファミリーマートおよび関係会社を装う迷惑メール・SNS・サイト等について」(2026年11月に確認)

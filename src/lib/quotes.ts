@@ -40,6 +40,7 @@ export const QUOTE_LINES: Record<string, string> = {
   // 1行目は「いつも三井住友カードをご利用いただき…」(その前の < > の行が件名にあたる)
   'smbc-card-verify': 'ご登録情報の確認手続きに関するご案内',
   // 1行目は罫線(━━━)
+  'yodobashi-points': 'ヨドバシゴールドポイントご利用期限のお知らせ',
   'mi-card-upgrade': 'ショッピングご利用枠の見直し（減額）に関する重要なお知らせ',
 };
 
