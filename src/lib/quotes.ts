@@ -33,6 +33,7 @@ export const QUOTE_PICKS: Record<string, string> = {
 export const QUOTE_LINES: Record<string, string> = {
   // 1行目は「お客様各位 いつもご利用ありがとうございます」
   'aeon-card-account-lock': '長期間ログインが確認できない状態',
+  'rakuten-points': 'SPUの適用条件について',
   // 1行目は「平素よりMercariをご利用いただき…」(その前は < > の行)
   'mercari-account-lock': '普段と異なる環境からのアクセスおよび不正な決済の試行',
   // 1行目は「重要なお知らせ お客様各位」

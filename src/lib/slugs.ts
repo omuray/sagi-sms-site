@@ -190,7 +190,8 @@ export const TITLE_OVERRIDES: Record<string, { spoof?: string; method?: string }
   // 文面の多くが「iCloud+ の月額更新を完了できませんでした」「お支払い方法の確認のお願い」
   'apple-payment': { method: 'iCloud+の更新・お支払い方法の確認' },
   // 件名はどれも「楽天ポイント未付与分・未反映分の確認」で、失効ではない
-  'rakuten-points': { method: 'ポイント未付与・未反映' },
+  // 2026-12-05 から「SPUの適用条件」、12-07 から「期間限定ポイントの有効期限」の文面も届いている
+  'rakuten-points': { method: 'ポイント未付与・有効期限・SPU' },
   // 件名は「ログイン検出およびカード利用に関する重要なお知らせ」
   'rakuten-fraud-alert': { method: 'ログイン検出・カード利用の確認' },
   // 楽天市場のショップを装い、「お届け先住所の不備のため営業所で保管中」と知らせるもの
