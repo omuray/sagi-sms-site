@@ -5,6 +5,16 @@ import type { CaseGroup } from './sheet';
 // 事例ページで本文を全文で載せる件数(新しい順)。これより前の文面は受信日と1行目だけの一覧にする
 export const FULL_TEXT_CASES = 5;
 
+// ページごとに全文の件数を変えるもの(試験)。効果を見たら FULL_TEXT_CASES に戻すか決める
+// yamato-delivery:11/24 に5件へ絞ったあと順位が約5位→8位に下がったため、10件に戻して順位が戻るか試す(2026-12-12 から。AdSense の再審査の前に見直す)
+export const FULL_TEXT_OVERRIDES: Record<string, number> = {
+  'yamato-delivery': 10,
+};
+
+export function fullTextCount(slug: string): number {
+  return FULL_TEXT_OVERRIDES[slug] ?? FULL_TEXT_CASES;
+}
+
 // 事例が1件だけのページは検索結果に出さない(noindex にして sitemap からも外す)
 // 2件目が届けば、次のビルドで自動的に検索に戻る
 // ただし、検索から実際に訪問があるページ(直近28日に1クリック以上)は例外として検索に残す(KEEP_INDEXED)

@@ -8,7 +8,7 @@ import { getGroups, formatDate, type CaseGroup } from '../../lib/sheet';
 import { TITLE_OVERRIDES, caseTitleParts, spoofPhrase, caseLabel, spoofCategory, NOT_PHISHING_METHODS } from '../../lib/slugs';
 import { getRelated } from '../../lib/related';
 import { quoteHead, headLine } from '../../lib/quotes';
-import { FULL_TEXT_CASES, isThinGroup } from '../../lib/thin';
+import { fullTextCount, isThinGroup } from '../../lib/thin';
 
 export async function getStaticPaths() {
   const groups = await getGroups();
@@ -58,10 +58,11 @@ const arrive = group.media === '電話' ? 'という' : 'と届く';
 const description = `「${quote}」${arrive}${phrase}詐欺${group.media}の実例${group.total}件(最新:${formatDate(group.latest)})。${method && `「${override.method ?? group.method}」の`}見分け方と、URLを開いてしまったときの対処法を掲載。`;
 // ほかの事例:選び方は src/lib/related.ts
 const related = (await getRelated()).get(group.slug) ?? [];
-// 本文を全文で載せるのは新しい順に FULL_TEXT_CASES 件まで。それより前の文面は、受信日と1行目(メールなら件名)だけの一覧にする
+// 本文を全文で載せるのは新しい順に fullTextCount 件(ふつうは FULL_TEXT_CASES の5件)まで。それより前の文面は、受信日と1行目(メールなら件名)だけの一覧にする
 // (同じ詐欺の文面を何十件も並べると、ページの大半がほかのサイトにもある文になり、解説が埋もれるため。src/lib/thin.ts)
-const fullCases = group.cases.slice(0, FULL_TEXT_CASES);
-const olderCases = group.cases.slice(FULL_TEXT_CASES);
+const fullLimit = fullTextCount(group.slug);
+const fullCases = group.cases.slice(0, fullLimit);
+const olderCases = group.cases.slice(fullLimit);
 const olderTotal = olderCases.reduce((s, c) => s + c.count, 0);
 const olderLine = (body: string) => { const h = headLine(body); return [...h].length > 60 ? `${[...h].slice(0, 60).join('')}…` : h; };
 // 事例が1件だけのページは検索結果に出さない(noindex)。2件以上になると自動で検索に戻る
