@@ -36,6 +36,11 @@ const ERRORS = [
     pattern: /番号(?:[ \t　]*(?:[=:：＝]|\n)\s*|[^\S\r\n]+(?=[A-Za-z0-9-]*\d))(?!\*\*\*)[A-Za-z0-9][A-Za-z0-9-]{3,}/g,
   },
   {
+    // 宛名に入ったメールアドレスの前半(例:y-omura 様)。伏せ済みの *** 様 は対象外
+    label: '宛名のユーザー名',
+    pattern: /(?<![\w.+*-])(?=[\w.+-]*[A-Za-z])(?=[\w.+-]*[-_.\d])[\w.+-]{3,}[ \t　]*(?:様|さま|殿)/g,
+  },
+  {
     // LINE:wl4281、Telegram:@abc など、メッセージアプリの名前に続くID
     label: 'アプリのID',
     pattern: /(?<![A-Za-z])(?:LINE|Line|Telegram|テレグラム|WhatsApp|Signal|WeChat|微信|Instagram|インスタ(?:グラム)?|Discord|KakaoTalk|Kakao|カカオトーク|Skype|Viber|TikTok|Facebook|Messenger|QQ|Zalo|Snapchat|Potato)\s*(?:アカウント)?\s*[=:：＝]\s*@?[A-Za-z0-9][\w.-]*/g,
