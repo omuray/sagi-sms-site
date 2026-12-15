@@ -16,7 +16,8 @@ const EXAMPLE_COUNT = 25; // 判定の参考にする既存の記録の数
 const MENU_BATCH = 20; // メニューから一度に処理する行数(6分の実行制限対策)
 
 // 列番号(A=1)
-const C = { date: 1, body: 2, sender: 3, media: 4, spoof: 5, method: 6, url: 7, official: 8, count: 9, publish: 10, memo: 11 };
+const C = { date: 1, body: 2, sender: 3, media: 4, spoof: 5, method: 6, url: 7, official: 8, count: 9, publish: 10, memo: 11, last: 12 };
+// L列「最終受信日」:同じ文面をまた受信したとき、集約先の行にその受信日を入れる(サイトの「最近の事例」「最新の受信」に使う)
 
 function setupTrigger() {
   const ss = SpreadsheetApp.getActive();
@@ -106,6 +107,7 @@ function fillRow(sheet, row) {
   if (rep) {
     const r = data[rep - 1];
     sheet.getRange(rep, C.count).setValue((Number(r[C.count - 1]) || 1) + 1);
+    sheet.getRange(rep, C.last).setValue(current[C.date - 1]);
     sheet.getRange(row, C.media, 1, 8).setValues([[
       r[C.media - 1], r[C.spoof - 1], r[C.method - 1], url, r[C.official - 1],
       '', '非公開', `${rep}行目と同じ文面(受信回数は${rep}行目に集約)`,

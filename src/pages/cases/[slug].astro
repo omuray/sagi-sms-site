@@ -124,7 +124,7 @@ const jsonLd = [
       <div class="sms-box">
         {fullCases.map((c) => (
           <div class="sms">
-            <div class="info">{formatDate(c.date)} 受信{c.count > 1 && `(同じ文面を${c.count}回受信)`}</div>
+            <div class="info">{formatDate(c.date)} 受信{c.count > 1 && `(同じ文面を${c.count}回受信${c.lastSeen > c.date ? `、最後は${formatDate(c.lastSeen)}` : ''})`}</div>
             <div class="bubble">{c.body}</div>
           </div>
         ))}
@@ -132,7 +132,7 @@ const jsonLd = [
           <div class="sms-older">
             <p class="info">それより前に届いた{olderTotal}件は、受信日と1行目(メールは件名)だけを載せ、本文は省いています。</p>
             <ul>
-              {olderCases.map((c) => <li><span class="info">{formatDate(c.date)}{c.count > 1 && `(${c.count}回)`}</span> {olderLine(c.body)}</li>)}
+              {olderCases.map((c) => <li><span class="info">{formatDate(c.date)}{c.count > 1 && `(${c.count}回${c.lastSeen > c.date ? `、最後は${formatDate(c.lastSeen)}` : ''})`}</span> {olderLine(c.body)}</li>)}
             </ul>
           </div>
         )}

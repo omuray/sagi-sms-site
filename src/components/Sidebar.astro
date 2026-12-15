@@ -6,7 +6,7 @@ const groups = await getGroups();
 // (30日以内の事例が1〜2件しかない時期に、全ページからのリンクがそのページだけに集まらないようにするため)
 const since = Date.now() - 30 * 24 * 60 * 60 * 1000;
 const recent = groups
-  .map((g) => ({ g, n: g.cases.filter((c) => c.date.getTime() >= since).reduce((s, c) => s + c.count, 0) }))
+  .map((g) => ({ g, n: g.cases.filter((c) => c.lastSeen.getTime() >= since).reduce((s, c) => s + c.count, 0) }))
   .filter((r) => r.n > 0)
   .sort((a, b) => b.n - a.n)
   .slice(0, 5);

@@ -23,7 +23,7 @@ const contactFormUrl = 'https://forms.gle/jvYfdHY8RnBeJaMP8';
 
     <h2>運営を始めた経緯</h2>
     <p>運営者のもとには、{formatDate(first).replace(/\d+日$/, '')}ごろから、宅配業者・通販・カード会社などを名乗る詐欺SMSやフィッシングメールが毎日のように届くようになりました。本物そっくりの文面も多く、届くたびに「これは本物か」を確かめる手間がかかります。届いた文面と、確かめてわかった見分け方を記録しておけば、同じメッセージを受け取って迷っている人の役に立つと考え、整理して公開しています。</p>
-    <p>現在までに掲載している事例は{total}件(文面{cases.length}種類、{groups.length}ページ)で、最新の受信日は{formatDate(cases[0].date)}です。</p>
+    <p>現在までに掲載している事例は{total}件(文面{cases.length}種類、{groups.length}ページ)で、最新の受信日は{formatDate(cases[0].lastSeen)}です。</p>
 
     <h2>事例の集め方と確かめ方</h2>
     <ul>

@@ -48,7 +48,7 @@ const THREAT = /停止|制限|無効|失効|ロック|凍結|解約/;
 export function buildTrends(cases: Case[], groups: CaseGroup[]) {
   const total = cases.reduce((s, c) => s + c.count, 0);
   const first = cases.reduce((a, c) => (c.date < a ? c.date : a), cases[0].date);
-  const last = cases[0].date;
+  const last = cases[0].lastSeen;
 
   // 月ごと(直近12か月。事例のない月も0件で出す)
   const byMonthMap = new Map<string, number>();

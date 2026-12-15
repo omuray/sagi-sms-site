@@ -14,6 +14,8 @@ const COL = {
   url: 'URL(無害化)',
   official: '公式注意喚起',
   count: '受信回数',
+  // 任意の列。同じ文面をまた受信して受信回数を増やしたとき、最後に受け取った日を入れる(列がない・空ならタイムスタンプと同じ扱い)
+  last: '最終受信日',
 };
 
 export type Case = {
@@ -25,6 +27,8 @@ export type Case = {
   url: string;
   official: string;
   count: number;
+  // 最後に受け取った日(最終受信日があればそれ、なければ date)。並び順・「最新の受信」・最近の事例はこちらで決める
+  lastSeen: Date;
 };
 
 export type CaseGroup = {
@@ -186,10 +190,18 @@ export async function getCases(): Promise<Case[]> {
       url: r[COL.url] ? defang(maskUrlParams(r[COL.url])) : '',
       official: (r[COL.official] ?? '').trim(),
       count: Number(r[COL.count]) || 1,
+      lastSeen: lastSeen(r),
     }));
-  cache = checkDates(parsed).sort((a, b) => b.date.getTime() - a.date.getTime());
+  cache = checkDates(parsed).sort((a, b) => b.lastSeen.getTime() - a.lastSeen.getTime());
   warnUnmapped(cache);
   return cache;
+}
+
+// 最終受信日が読めない・タイムスタンプより前のときは、タイムスタンプを使う
+function lastSeen(r: Record<string, string>): Date {
+  const first = parseJst(r[COL.date] ?? '');
+  const last = parseJst(r[COL.last] ?? '');
+  return !Number.isNaN(last.getTime()) && !(last <= first) ? last : first;
 }
 
 // タイムスタンプが読めない事例を調べる
@@ -254,7 +266,7 @@ export async function getGroups(): Promise<CaseGroup[]> {
     const slug = `${toSlug(SPOOF_SLUGS, c.spoof)}-${toSlug(METHOD_SLUGS, c.method)}`;
     let g = map.get(slug);
     if (!g) {
-      g = { slug, spoof: c.spoof, method: c.method, media: c.media, cases: [], total: 0, latest: c.date, official: '' };
+      g = { slug, spoof: c.spoof, method: c.method, media: c.media, cases: [], total: 0, latest: c.lastSeen, official: '' };
       map.set(slug, g);
     }
     g.cases.push(c);
