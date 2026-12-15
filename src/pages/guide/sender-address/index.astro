@@ -1,0 +1,164 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Sidebar from '../../../components/Sidebar.astro';
+import { breadcrumb } from '../../../lib/jsonld';
+// 「mytc@tsite.jp」「info@ma.jrepoint.jp」など、送信元のアドレスで本物かどうかを調べる検索が多いため、
+// 各社の公式サイトで確かめた正規の送信元を1ページにまとめる(2026-12-15)
+// 載せるのは、公式サイトで確かめられたものだけ。各事例ページの解説(src/content/guides/)と内容をそろえる
+type Row = { name: string; addresses: string[]; note?: string; href: string; label: string };
+const rows: Row[] = [
+  {
+    name: 'ヤマト運輸',
+    addresses: ['kuronekoyamato.co.jp', 'ml.kuronekoyamato.co.jp', 'ml2.kuronekoyamato.co.jp', 'shop.rakuten.co.jp(楽天市場で購入した一部の荷物。kuronekoyamato@shop.rakuten.co.jp)'],
+    note: '公式のよくある質問で、この3つのドメイン(と楽天市場の一部の荷物)以外からのメールは、なりすましの可能性があるとしています。あわせて、送信元が「kuronekoyamato.co.jp」のドメインになっている迷惑メールも出ていると注意を呼びかけています。',
+    href: '/cases/yamato-delivery/',
+    label: 'ヤマト運輸「お荷物のお預かり・住所確認・着払い送料」',
+  },
+  {
+    name: '楽天カード',
+    addresses: ['mail.rakuten-card.co.jp', 'mkrm.rakuten.co.jp(一部のメール)', 'bounce.rakuten-card.co.jp(一部のメール)'],
+    note: '公式サイトの「不審メールにご注意ください」で、楽天カードからのメールの送信元ドメイン(@より後ろ)として案内されています。',
+    href: '/cases/rakuten-card-upgrade/',
+    label: '楽天カード「ご利用可能枠の引き下げ・減枠」',
+  },
+  {
+    name: '三井住友カード',
+    addresses: ['contact.vpass.ne.jp', 'vpass.ne.jp', 'mail.vpass.ne.jp', 'smbc-card.com', 'prepaid.smbc-card.com', 'payment.vpass.ne.jp', 'secure.payment.vpass.ne.jp', 'contact.smbc-card.com'],
+    note: '公式サイトの「弊社を装った不審なメールやSMSにご注意ください」のドメイン一覧です。同じページで、これらと同じドメインに偽装される場合があるとしています。',
+    href: '/cases/smbc-card-fraud-alert/',
+    label: '三井住友カード「不正利用の検知」',
+  },
+  {
+    name: 'エポスカード',
+    addresses: ['01epos.jp'],
+    note: '公式のよくある質問で、送信元の表示名が「エポスカード」でもドメインが違う場合があるので、ドメインまで確かめるよう案内しています。',
+    href: '/cases/epos-upgrade/',
+    label: 'エポスカード「利用限度額の引き下げ」',
+  },
+  {
+    name: 'セゾンカード(クレディセゾン)',
+    addresses: ['mail.saisoncard.co.jp', 'mail2.saisoncard.co.jp', 'cs.saisoncard.co.jp', 'saisonid.com'],
+    note: '公式サイトの記事で、これ以外のアドレスは偽メールと判断してよいと案内しています。',
+    href: '/cases/saison-fraud-alert/',
+    label: 'セゾンカード「ご利用確認のお願い・不正利用の検知」',
+  },
+  {
+    name: 'Vポイント',
+    addresses: ['mytc@tsite.jp', 'ptmag@mc.tsite.jp'],
+    note: 'Vポイントサイトからのメール。公式のよくある質問は「など」としていて、これ以外にもある可能性があります。',
+    href: '/cases/v-point-points/',
+    label: 'Vポイント「ポイント有効期限間近・失効」',
+  },
+  {
+    name: 'JRE POINT',
+    addresses: ['info@jrepoint.jp', 'info@form.jrepoint.jp', 'info@ma.jrepoint.jp'],
+    note: '公式サイトで「この3つのアドレスからのみ送る」と案内しています。',
+    href: '/cases/jre-point-points/',
+    label: 'JRE POINT「ポイント有効期限間近・失効」',
+  },
+  {
+    name: 'イオンカード(イオンフィナンシャルサービス)',
+    addresses: [
+      'userid@aeon.co.jp',
+      'aeon@aeon.co.jp',
+      'aeoncard_info@aeon.co.jp',
+      'card_store@aeon.co.jp',
+      'statement@email.aeon.co.jp',
+      'honkaku@aeon.co.jp',
+      'thanks@aeon.co.jp',
+      'information@email.aeon.co.jp',
+      'information@ma2.email.aeon.co.jp',
+      'acs_ad@aeon.co.jp',
+    ],
+    note: '公式のよくある質問「お知らせメールの種類」の一覧です。アドレスごとに送る内容(請求額のお知らせ、手続き完了など)が決まっています。',
+    href: '/cases/aeon-card-upgrade/',
+    label: 'イオンカード「利用限度額の引き下げ・減額」',
+  },
+  {
+    name: 'UCSカード',
+    addresses: ['info@ucscard.co.jp', 'net@ucscard.co.jp', 'sysucs@paysec.cacs.jp'],
+    href: '/cases/ucs-card-points/',
+    label: 'UCSカード「未充当ポイント・ポイント失効」',
+  },
+  {
+    name: 'au PAY',
+    addresses: ['info@wallet.auone.jp'],
+    note: 'au は、このアドレスを名乗るなりすましもあるとしています。',
+    href: '/cases/au-prize/',
+    label: 'au「Pontaポイントの受け取り・当選」',
+  },
+  {
+    name: 'えきねっと(JR東日本)',
+    addresses: ['「eki-net.com」で終わるアドレス'],
+    note: '公式サイトでは、表示名やアドレスを「info@eki-net.com」と偽装したものもあるとしています。',
+    href: '/cases/ekinet-verify/',
+    label: 'えきねっと「ご本人確認のお願い・アカウントロック」',
+  },
+  {
+    name: 'ETCマイレージサービス',
+    addresses: ['admin@ml.smile-etc.jp'],
+    href: '/cases/etc-points/',
+    label: 'ETC利用照会サービス「ポイント失効」',
+  },
+  {
+    name: 'Paidy',
+    addresses: ['noreply@paidy.com', 'support@paidy.com'],
+    href: '/cases/paidy-payment/',
+    label: 'Paidy「支払い情報の更新」',
+  },
+];
+const title = '送信元のメールアドレスは本物?企業別の公式アドレス一覧と見分け方';
+---
+<!-- title は検索結果で切れないよう末尾のサイト名を付けない(事例ページと同じ)。h1 と同じ文にする -->
+<Base titleSuffix={false} title={title} description="ヤマト運輸・楽天カード・三井住友カード・Vポイントなど、企業から届いたメールの送信元アドレスが本物かどうかを、各社の公式サイトで確かめた正規のアドレスの一覧で調べられます。本物と同じアドレスでも偽装されることがあるため、アドレス以外の確かめ方もまとめています。" jsonLd={[breadcrumb(Astro.site!, [['ホーム', '/'], ['対策ガイド', '/guide/'], ['送信元アドレスの一覧', '/guide/sender-address/']])]}>
+  <div class="crumb"><a href="/">ホーム</a> › <a href="/guide/">対策ガイド</a> › 送信元アドレスの一覧</div>
+  <div class="layout">
+    <article class="article">
+      <h1>{title}</h1>
+      <p class="verdict"><strong>結論:</strong>送信元のアドレスが一覧と同じでも、それだけで本物とは言えません。詐欺メールは、送信元を本物のアドレスに偽装してくることがあります。アドレスは「違えば怪しい」と判断する材料として使い、本物かどうかは公式アプリやブックマークした公式サイトで確かめてください。</p>
+      <div class="guide">
+        <h2>送信元が本物と同じでも、詐欺のことがある</h2>
+        <p>メールの送信元(差出人のアドレス)は、送る側が書き換えられます。当サイトに届いたイオンカードを装った詐欺メール(2026年11月13日)には、イオンカードの公式の一覧にある「aeoncard_info@aeon.co.jp」が送信元として表示されていました。ヤマト運輸、三井住友カード、au、えきねっとなども、正規のアドレスやドメインを名乗るなりすましがあると公式サイトで案内しています。</p>
+        <p>そのため、アドレスは次のように使い分けてください。</p>
+        <ul>
+          <li><strong>一覧にないアドレス</strong>:詐欺の可能性が高いと考えます。ただし、「など」と案内している会社もあり、一覧にないから必ず偽物とまでは言えません。</li>
+          <li><strong>一覧と同じアドレス</strong>:本物の可能性はありますが、偽装の可能性も残ります。メールのリンクは使わず、下の方法で確かめます。</li>
+          <li><strong>よく似たアドレス</strong>:「ptmag@mc.tsite.jp」に対する「ptmag@tsite.jp」のように、一部だけ違うアドレスにも気をつけてください。</li>
+        </ul>
+
+        <h2>企業別の公式の送信元アドレス</h2>
+        <p>各社の公式サイト(よくある質問・お知らせ)で確かめた、正規のメールの送信元です(2026年11〜12月に確認)。「@」を含まないものはドメイン(アドレスの@より後ろ)で、その会社のメールは、@より後ろがこの形になります。くわしい内容と、実際に届いた詐欺の文面は、それぞれのページで説明しています。</p>
+        {rows.map((r) => (
+          <>
+            <h3>{r.name}</h3>
+            <ul>
+              {r.addresses.map((a) => <li><code>{a}</code></li>)}
+            </ul>
+            {r.note && <p>{r.note}</p>}
+            <p>関連:<a href={r.href}>{r.label}</a></p>
+          </>
+        ))}
+        <h2>公式の一覧が見つからなかった会社</h2>
+        <p>次の会社は、公式サイトで送信元アドレスの一覧を見つけられませんでした。アドレスでは判断せず、公式アプリやブックマークした公式サイトで確かめてください。</p>
+        <h3>YouTube</h3>
+        <p>YouTube の公式チーム(TeamYouTube)は2023年4月、YouTube ヘルプのコミュニティで、「no-reply@youtube.com」を差出人にしたフィッシングメールが報告されているとして注意を呼びかけています。本物と同じに見えるアドレスでも詐欺のことがある、という例です。関連:<a href="/cases/youtube-payment/">YouTube「Premiumの有効期限・プラン更新」</a></p>
+        <h3>Netflix</h3>
+        <p>Netflix のヘルプセンターは、送信元のメールアドレスが本物かどうかを確かめるよう案内していますが、正規のアドレスの一覧は載せていません。Netflix がメールでカード番号やパスワードを求めることはないとしています。関連:<a href="/cases/netflix-payment/">Netflix「メンバーシップの有効期限・料金を決済できませんでした」</a></p>
+        <h3>タカシマヤカード</h3>
+        <p>「netanswer@mail.t-card.co.jp」というアドレスでよく調べられていますが、高島屋ファイナンシャル・パートナーズの公式サイトでは、メールの送信元アドレスの一覧を見つけられませんでした。本物の送信元かどうかは確かめられていません。関連:<a href="/cases/takashimaya-card-upgrade/">タカシマヤカード「ご利用可能枠の改定・本人認証」</a></p>
+
+        <h2>本物かどうか確かめる方法</h2>
+        <ul>
+          <li><strong>リンクを使わず、自分でログインする</strong>:公式アプリか、ブックマークした公式サイトからログインし、メールと同じお知らせが出ているか確かめます。出ていなければ、そのメールは詐欺です。</li>
+          <li><strong>リンク先で入力しない</strong>:メールのリンクから開いた画面で、ID・パスワード、カード番号、認証コードを入力するよう求められたら、送信元が本物に見えても入力しないでください。</li>
+          <li><strong>急がせる文面を疑う</strong>:「本日中に」「失効します」「利用を停止します」など、考える時間を与えない文面は詐欺の典型です。</li>
+          <li><strong>同じ文面を探す</strong>:<a href="/cases/">詐欺事例の一覧</a>で、同じような文面が届いていないか確かめられます。</li>
+        </ul>
+      </div>
+
+      <h2>届いてしまったときは</h2>
+      <p>見分け方や、URLを開いてしまったときの対処法、相談窓口は<a href="/guide/">対策ガイド</a>にまとめています。</p>
+    </article>
+    <Sidebar />
+  </div>
+</Base>
