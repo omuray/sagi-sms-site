@@ -6,10 +6,8 @@ import type { CaseGroup } from './sheet';
 export const FULL_TEXT_CASES = 5;
 
 // ページごとに全文の件数を変えるもの(試験)。効果を見たら FULL_TEXT_CASES に戻すか決める
-// yamato-delivery:11/24 に5件へ絞ったあと順位が約5位→8位に下がったため、10件に戻して順位が戻るか試す(2026-12-12 から。AdSense の再審査の前に見直す)
-export const FULL_TEXT_OVERRIDES: Record<string, number> = {
-  'yamato-delivery': 10,
-};
+// (2026-12-12〜23 に yamato-delivery を10件にして試したが、順位は約8位→約7.5位で目立った効果がなかったため5件に戻した)
+export const FULL_TEXT_OVERRIDES: Record<string, number> = {};
 
 export function fullTextCount(slug: string): number {
   return FULL_TEXT_OVERRIDES[slug] ?? FULL_TEXT_CASES;
