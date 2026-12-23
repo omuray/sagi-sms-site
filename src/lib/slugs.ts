@@ -39,6 +39,7 @@ export const SPOOF_SLUGS: Record<string, string> = {
   '海外の銀行(BNI)': 'bni',
   '楽天証券': 'rakuten-sec',
   '野村證券': 'nomura',
+  'SBI': 'sbi',
   '第一生命保険': 'dai-ichi-life',
   // ポイント・マイル・交通
   'ANA': 'ana',

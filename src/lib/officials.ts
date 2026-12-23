@@ -38,6 +38,8 @@ export const OFFICIAL_LINKS: Record<string, string> = {
   '三井住友銀行': 'https://www.smbc.co.jp/security/phishing/',
   '楽天証券': 'https://www.rakuten-sec.co.jp/web/security/crime/fake/',
   '野村證券': 'https://www.nomura.co.jp/introduc/attention/mikoukai.html',
+  // SBIはSBIホールディングスの「当社グループを装った詐欺行為等にご注意ください」(LINE等のSNSやメールで投資を勧誘しないと明記。2026年12月に確認)
+  'SBI': 'https://www.sbigroup.co.jp/others/caution/phishing.html',
   '第一生命保険': 'https://www.dai-ichi-life.co.jp/information/pdf/fushinsite.pdf',
   // ポイント・マイル・交通
   'ANA': 'https://www.ana.co.jp/ja/jp/share/caution_phishing/',
