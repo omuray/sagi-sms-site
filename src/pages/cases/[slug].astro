@@ -55,7 +55,7 @@ function clipQuote(text: string, max = 30, min = 18, whole = 36): string {
   return `${chars.slice(0, cut).join('').replace(/[\s、・｜|:：\-]+$/, '')}…`;
 }
 const arrive = group.media === '電話' ? 'という' : 'と届く';
-const description = `「${quote}」${arrive}${phrase}詐欺${group.media}の実例${group.total}件(最新:${formatDate(group.latest)})。${method && `「${override.method ?? group.method}」の`}見分け方と、URLを開いてしまったときの対処法を掲載。`;
+const description = `${override.sender ? `送信元「${override.sender}」は公式に案内されているアドレスです。` : ''}「${quote}」${arrive}${phrase}詐欺${group.media}の実例${group.total}件(最新:${formatDate(group.latest)})。${method && `「${override.method ?? group.method}」の`}見分け方と、URLを開いてしまったときの対処法を掲載。`;
 // ほかの事例:選び方は src/lib/related.ts
 const related = (await getRelated()).get(group.slug) ?? [];
 // 本文を全文で載せるのは新しい順に fullTextCount 件(ふつうは FULL_TEXT_CASES の5件)まで。それより前の文面は、受信日と1行目(メールなら件名)だけの一覧にする

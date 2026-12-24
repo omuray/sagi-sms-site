@@ -134,7 +134,9 @@ export function caseTitleParts(g: { slug: string; spoof: string; method: string;
   const spoofLabel = spoofName && !g.method.includes(spoofName) ? spoofName : '';
   const spoof = override.spoof ?? spoofLabel;
   const tail = g.media === '電話' ? '詐欺電話の内容と見分け方' : `詐欺${g.media}の文面と見分け方`;
-  return { spoof, method, methodShort, tail, title: `${spoof}${method}${tail}` };
+  // sender があるページは、送信元アドレスで本物かどうかを調べる検索が多いため、アドレスをタイトルに入れる
+  const title = override.sender ? `${spoof}「${override.sender}」は本物?詐欺${g.media}の見分け方` : `${spoof}${method}${tail}`;
+  return { spoof, method, methodShort, tail, title };
 }
 
 // ページのタイトル用の短い呼び名(検索されやすい言い方)。未登録の手口は選択肢の名前をそのまま使う
@@ -154,7 +156,8 @@ export const METHOD_SHORT: Record<string, string> = {
 
 // ページごとのタイトルの上書き(キーは事例ページの slug)。上の2つの呼び名が内容と合わないページや、検索される言葉と合わないページだけ書く
 // spoof はタイトルの先頭に置く言葉、method は手口の短い呼び名(パンくずと説明文にも使う)
-export const TITLE_OVERRIDES: Record<string, { spoof?: string; method?: string }> = {
+// sender は送信元アドレス(タイトルの先頭と説明文に入れる。解説で公式の案内を確かめたアドレスだけ書く)
+export const TITLE_OVERRIDES: Record<string, { spoof?: string; method?: string; sender?: string }> = {
   // 文面は「久しぶり!中学の時の担任の名前って覚えてる?」。「久しぶり」で検索されることを見込む(2026-12-08)
   'friend-impersonation': { method: '知人なりすまし(久しぶり)' },
   // 件名は「ヨドバシゴールドポイントご利用期限のお知らせ」など。「ヨドバシ ポイント 期限 メール」で検索されている(2026-12-08)
@@ -238,9 +241,11 @@ export const TITLE_OVERRIDES: Record<string, { spoof?: string; method?: string }
   // 件名は「未充当ポイントのご案内」
   'ucs-card-points': { method: '未充当ポイント・ポイント失効' },
   // 件名が「三井Vポイントの有効期限間近のお知らせ」で、「vポイントの有効期限 間近 です」で検索されている
-  'v-point-points': { method: 'ポイント有効期限間近・失効' },
+  // 2026-12-24:検索の半分以上が「mytc@tsite.jp」「ptmag@mc.tsite.jp」(28日で約1,100回表示・CTR 0.3%)
+  'v-point-points': { method: 'ポイント有効期限間近・失効', sender: 'mytc@tsite.jp・ptmag@mc.tsite.jp' },
   // 件名が「JRE POINTの有効期限間近に関するご案内」で、「保有中の jre point 失効に関する重要なお知らせ」で検索されている
-  'jre-point-points': { method: 'ポイント有効期限間近・失効' },
+  // 2026-12-24:「info@ma.jrepoint.jp」「info@form.jrepoint.jp」の検索が多い(28日で約130回表示・クリック0)
+  'jre-point-points': { method: 'ポイント有効期限間近・失効', sender: 'info@ma.jrepoint.jp' },
   // 「えきねっと ご本人確認のお願い」「ご本人確認のお願い(アカウント一時ロック)」で検索されている
   'ekinet-verify': { method: 'ご本人確認のお願い・アカウントロック' },
   // 件名は「【えきねっと】ご予約の決済が完了しておりません」。「えきねっと 決済エラー メール」でも検索されている(2026-11-30)
