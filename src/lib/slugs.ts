@@ -32,6 +32,7 @@ export const SPOOF_SLUGS: Record<string, string> = {
   '三井住友カード': 'smbc-card',
   // 後払い・プリペイド・スマホ決済
   'au': 'au',
+  'softbank': 'softbank',
   'Paidy': 'paidy',
   'バンドルカード': 'vandle-card',
   // 銀行・証券・保険
@@ -104,6 +105,7 @@ export const SPOOF_DISPLAY: Record<string, string> = {
   'Mercari': 'メルカリ',
   // 詐欺メールはどれも「Visaカード」を名乗っている(Visa は国際ブランドで、カードを発行するのはカード会社)
   'Visa': 'Visaカード',
+  'softbank': 'ソフトバンク',
 };
 
 // 分類としてのなりすまし先の表示名(事例一覧の見出し、パンくず、タグ、なりすまし先から探す など)。未登録のものは選択肢の名前をそのまま使う
