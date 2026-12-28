@@ -192,7 +192,7 @@ export const TITLE_OVERRIDES: Record<string, { spoof?: string; method?: string; 
   // 件名はどれも「カード利用内容(状況)の確認」で、身に覚えのない利用を見せて確認させるもの
   'jcb-fraud-alert': { method: 'カード利用内容の確認' },
   // 件名は「ご利用確認のお願い」「ご利用内容確認のお願い」が多く、「セゾンカード ご利用確認のお願い」「不正利用」で検索されている
-  'saison-fraud-alert': { method: 'ご利用確認のお願い・不正利用の検知' },
+  'saison-fraud-alert': { method: '不正利用の疑いを検知しました・ご利用確認のお願い' },
   // 件名はどちらも「ご利用制限に関するお知らせ」
   'saison-account-lock': { method: 'ご利用制限のお知らせ' },
   // 文面の多くが「iCloud+ の月額更新を完了できませんでした」「お支払い方法の確認のお願い」
