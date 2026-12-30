@@ -44,6 +44,8 @@ export const OFFICIAL_LINKS: Record<string, string> = {
   '野村證券': 'https://www.nomura.co.jp/introduc/attention/mikoukai.html',
   // SBIはSBIホールディングスの「当社グループを装った詐欺行為等にご注意ください」(LINE等のSNSやメールで投資を勧誘しないと明記。2026年12月に確認)
   'SBI': 'https://www.sbigroup.co.jp/others/caution/phishing.html',
+  // 松井証券は「フィッシング詐欺等にご注意ください。セキュリティ強化機能をご利用ください。」(2026/12/8更新。2026年12月30日に確認。「ログインや認証を促すメールは全て詐欺」と明記し、偽メールの件名の例が載っている)
+  '松井証券': 'https://www.matsui.co.jp/news/scam-alert.html',
   '第一生命保険': 'https://www.dai-ichi-life.co.jp/information/pdf/fushinsite.pdf',
   // ポイント・マイル・交通
   'ANA': 'https://www.ana.co.jp/ja/jp/share/caution_phishing/',

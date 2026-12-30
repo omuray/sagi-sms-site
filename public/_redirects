@@ -22,3 +22,5 @@
 
 # 2026-12:なりすまし先「softbank」を slugs.ts に登録し、other-free-trial にまとめられていたページを分けた
 /cases/other-free-trial/ /cases/softbank-free-trial/ 301
+# 2026-12:なりすまし先「松井証券」を slugs.ts に登録し、other-verify にまとめられていたページを分けた
+/cases/other-verify/ /cases/matsui-verify/ 301
