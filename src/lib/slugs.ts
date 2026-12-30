@@ -196,7 +196,7 @@ export const TITLE_OVERRIDES: Record<string, { spoof?: string; method?: string; 
   'saison-fraud-alert': { method: '不正利用の疑いを検知しました・ご利用確認のお願い' },
   'eplus-payment': { method: '決済方法の再確認・支払い情報の更新' },
   'eplus-verify': { method: '会員情報のご確認' },
-  'matsui-verify': { method: '電話認証への切り替え' },
+  'matsui-verify': { method: '電話認証への切り替え・パスキー設定' },
   // 件名はどちらも「ご利用制限に関するお知らせ」
   'saison-account-lock': { method: 'ご利用制限のお知らせ' },
   // 文面の多くが「iCloud+ の月額更新を完了できませんでした」「お支払い方法の確認のお願い」
