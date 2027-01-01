@@ -197,6 +197,8 @@ export const TITLE_OVERRIDES: Record<string, { spoof?: string; method?: string; 
   'eplus-payment': { method: '決済方法の再確認・支払い情報の更新' },
   'eplus-verify': { method: '会員情報のご確認' },
   'matsui-verify': { method: '電話認証への切り替え・パスキー設定' },
+  // 件名・見出しが「記載内容のご確認をお願いします」(2027-01-02)と「ねんきん定期届の再確認について」(2026-11-25)
+  'nenkin-verify': { method: '記載内容のご確認・定期届の再確認' },
   // 件名はどちらも「ご利用制限に関するお知らせ」
   'saison-account-lock': { method: 'ご利用制限のお知らせ' },
   // 文面の多くが「iCloud+ の月額更新を完了できませんでした」「お支払い方法の確認のお願い」
